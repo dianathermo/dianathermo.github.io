@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diana Thermo</title>
+<meta name="theme-color" content="#14161c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>html,body{margin:0;background:#14161c}@media (prefers-color-scheme:light){html,body{background:#f3f1ee}}</style>
+<script>
+  // Brokerul MQTT (EMQX Cloud Serverless, WSS 8084). Utilizatorul si parola se cer in pagina, nu stau aici.
+  window.THERMO_MQTT = { host: "l78ecba0.ala.eu-central-1.emqxsl.com", port: 8084 };
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+<script src="mqtt.min.js"></script>
+</head>
+<body>
+<script type="module" src="thermostat-ui.js"></script>
+</body>
+</html>
